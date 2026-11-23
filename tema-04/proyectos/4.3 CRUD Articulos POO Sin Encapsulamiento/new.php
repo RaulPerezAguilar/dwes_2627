@@ -6,7 +6,7 @@
  * Muestra el formulario para añadir un nuevo artículo al array de artículos. No se guarda en base de datos, solo en memoria.
  *
  * @package    CRUD Artículos
- * @author     Tu Nombre
+ * @author     Raul Perez Aguilar
  * @version    1.0
  *
  * Tabla artículos:

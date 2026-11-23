@@ -2,33 +2,43 @@
 <html lang="es">
 
 <head>
-    <!-- Cargar HEAD, meta etiquetas y diseño de la aplicación -->
-    <?php require_once __DIR__ . '/layouts/head.layout.php'; ?>
-    <title>Proyecto 4.2 - CRUD Artículos - POO Sin Encapsulamiento</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Proyecto 4.6 - CRUD Artículos - POO Sin Encapsulamiento</title>
+
+    <!-- css bootstrap 6.0 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+
+
+    <!-- icons bootstrap 1.13.2 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
 </head>
 
 <body>
     <!-- capa principal de la aplicación -->
     <div class="container mt-3">
 
-        <!-- cabecera HEADER de la aplicación -->
-        <?php require_once __DIR__ . '/partials/header.partial.php'; ?>
+        <!-- cabecera de la aplicación -->
+        <header class="bg-primary text-white p-3 mb-3">
+            <i class="bi bi-stack"></i>
+            <span class="fs-6">Proyecto 4.6 - CRUD Artículos - POO Sin Encapsulamiento</span>
+        </header>
 
         <!-- contenido principal de la aplicación -->
         <main>
             <div class="content">
-                <legend>Formulario Edición Artículo</legend>
+                <legend>Formulario Nuevo Artículo</legend>
 
-                <form action="update.php?id=<?= $id ?>" method="post">
+                <form action="create.php" method="post">
                     <!-- descripcion -->
                     <div class="mb-3">
                         <label for="descripcion" class="form-label">Descripción:</label>
-                        <input type="text" class="form-control" id="descripcion" name="descripcion" value="<?= $articulo->descripcion ?>" required>
+                        <input type="text" class="form-control" id="descripcion" name="descripcion" required>
                     </div>
                     <!-- Modelo -->
                     <div class="mb-3">
                         <label for="modelo" class="form-label">Modelo:</label>
-                        <input type="text" class="form-control" id="modelo" name="modelo" value="<?= $articulo->modelo ?>" required>
+                        <input type="text" class="form-control" id="modelo" name="modelo" required>
                     </div>
                     <!-- Marca -->
                     <!-- Genera dinámicamente el select de marcas a partir del array $marcas -->
@@ -45,7 +55,7 @@
                         </button>
                         <div class="menu">
                             <?php foreach ($marcas as $indice => $marca) : ?>
-                                <button class="menu-item <?= ($articulo->marca == $indice)? 'selected':null ?>" type="button" data-bs-value="<?= $indice ?>"><?= $marca ?></button>
+                                <button class="menu-item" type="button" data-bs-value="<?= htmlspecialchars($indice) ?>"><?= $marca ?></button>
                             <?php endforeach; ?>
                         </div>
                     </div>
@@ -54,12 +64,12 @@
                     <!-- unidades -->
                     <div class="mb-3">
                         <label for="unidades" class="form-label">Unidades:</label>
-                        <input type="number" min="0" step="1" class="form-control" id="unidades" name="unidades" value="<?= $articulo->unidades ?>" required>
+                        <input type="number" min="0" step="1" class="form-control" id="unidades" name="unidades" required>
                     </div>
                     <!-- precio -->
                     <div class="mb-3">
                         <label for="precio" class="form-label">Precio:</label>
-                        <input type="number" min="0" step="0.01" class="form-control" id="precio" name="precio" value="<?= $articulo->precio ?>" required>
+                        <input type="number" min="0" step="0.01" class="form-control" id="precio" name="precio" required>
                     </div>
                     <!-- Categorías -->
                     <!-- Genera dinámicamente una lista checbox de categorías a partir del array $categorias -->
@@ -68,7 +78,7 @@
                         <?php foreach ($categorias as $indice => $categoria) : ?>
                             <div class="form-check">
                                 <div class="form-field">
-                                    <input type="checkbox" id="checkaccent" class="check theme-secondary" name="categorias[]" value="<?= $indice ?>" <?= in_array($indice, $articulo->categorias)? 'checked': null ?> />
+                                    <input type="checkbox" id="checkaccent" class="check theme-secondary" name="categorias[]" value="<?= htmlspecialchars($indice) ?>" />
                                     <label for="checkaccent"><?= $categoria ?></label>
                                 </div>
                             </div>
@@ -78,7 +88,7 @@
                     <div class="btn-group" role="group" aria-label="Basic example">
                         <a class="btn-solid theme-danger" href="index.php" role="button">Cancelar</a>
                         <button type="reset" class="btn-solid theme-warning">Borrar</button>
-                        <button type="submit" class="btn-solid theme-primary">Actualizar Artículo</button>
+                        <button type="submit" class="btn-solid theme-primary">Crear Artículo</button>
                     </div>
 
                 </form>
@@ -87,10 +97,18 @@
         </main>
 
         <!-- pie de página de la aplicación -->
-        <?php require_once __DIR__ . '/partials/footer.partial.php'; ?>
+        <footer class="footer mt-auto py-3 fixed-bottom bg-light">
+            <div class="container">
+                <span class="text-muted">&copy; 2026
+                    Raul Perez Aguilar - 2º DAW - Curso 26/27
+                </span>
+            </div>
+        </footer>
 
         <!-- js bootstrap básico 6.0 -->
-        <?php require_once __DIR__ . '/layouts/js_bootstrap.php'; ?>
+        <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
+
+    </div>
 </body>
 
 </html>

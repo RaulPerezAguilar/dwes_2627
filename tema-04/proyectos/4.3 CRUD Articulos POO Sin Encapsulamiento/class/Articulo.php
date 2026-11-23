@@ -1,17 +1,19 @@
 <?php
 
 /*
-    fichero: Articulos.php
-    @autor: Juan Carlos Moreo
-    @fecha: 
-    @proyecto: proyecto41
+    fichero: Articulo.php
+    @autor: Raul Perez Aguilar
+    @fecha:
+    @proyecto: proyecto 4.5 - sin encapsulación
 */
 
 /**
  * Clase Articulo
  *
- * @description Clase que representa un artículo con propiedades  métodos para manejar su información. Tiene que cumplir la propiedad de encapsulamiento
- * 
+ * @description Clase que representa un artículo. NO cumple la propiedad de encapsulamiento:
+ *              todos los atributos son públicos y se accede a ellos directamente
+ *              ($articulo->descripcion), por lo que no son necesarios getters ni setters.
+ *
  * @abributos:
  *  - $id: Identificador único del artículo.
  *  - $descripcion: descripción del artículo.
@@ -20,28 +22,28 @@
  *  - $categorias: selecciona las categorias de una lista checbox
  *  - $unidades: stock en almacén de este artículo
  *  - $precio: precio del artículo
- * 
+ *
  * @métodos:
  *  - constructor: parámetros opcionales
- * 
  */
 
-Class Articulo {
+class Articulo
+{
 
     public ?int $id;
-    public ?string  $descripcion;
+    public ?string $descripcion;
     public ?string $modelo;
-    public ?string $marca;
+    public ?int $marca;
     public ?array $categorias;
     public ?int $unidades;
     public ?float $precio;
 
-    // Método constructor con encapsulamiento
+    // Método constructor
     public function __construct(
         ?int $id = null,
         ?string $descripcion = null,
         ?string $modelo = null,
-        ?string $marca = null,
+        ?int $marca = null,
         ?array $categorias = [],
         ?int $unidades = null,
         ?float $precio = null
@@ -54,8 +56,4 @@ Class Articulo {
         $this->unidades = $unidades;
         $this->precio = $precio;
     }
-
 }
-
-
-

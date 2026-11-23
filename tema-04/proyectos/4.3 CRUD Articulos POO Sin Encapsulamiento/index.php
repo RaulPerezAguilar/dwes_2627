@@ -6,7 +6,7 @@
  * Página principal del proyecto CRUD de artículos. Muestra la tabla de artículos, cada artículo es un ob
  *
  * @package    CRUD Artículos
- * @author     Tu Nombre
+ * @author     Raul Perez Aguilar
  * @version    1.0
  *
  * Tabla artículos:
