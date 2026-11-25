@@ -78,7 +78,7 @@
                     <br>
                     <div class="btn-group" role="group" aria-label="Basic example">
                         <a class="btn-solid theme-danger" href="index.php" role="button">Cancelar</a>
-                        <button type="reset" class="btn-solid theme-warning">Borrar</button>
+                        <button type="reset" class="btn-solid theme-warning">Reiniciar</button>
                         <button type="submit" class="btn-solid theme-primary">Crear Alumno</button>
                     </div>
 
